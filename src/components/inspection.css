@@ -1,0 +1,420 @@
+.archive dialog.iv {
+  width: 100vw;
+  height: 100dvh;
+  margin: 0;
+  background: transparent;
+  overflow: hidden;
+  color: #101010;
+  --paper: #f5f3ee;
+}
+.archive dialog.iv[open] {
+  display: grid;
+  place-items: center;
+}
+.archive dialog.iv::backdrop {
+  background: #080808c9;
+  backdrop-filter: blur(7px);
+}
+.ivPanel {
+  width: min(94vw, 1200px);
+  height: min(93dvh, 890px);
+  display: grid;
+  grid-template-columns: 54% 46%;
+  grid-template-rows: 55px minmax(0, 1fr) auto 55px;
+  background: var(--paper);
+  overflow: hidden;
+}
+.ivTop,
+.ivFoot,
+.ivActions,
+.ivInfo dl div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.ivTop,
+.ivFoot {
+  grid-column: 1/-1;
+  padding: 0 2vw;
+}
+.ivTop {
+  border-bottom: 1px solid #ccc;
+}
+.ivTop small + small {
+  margin-left: auto;
+  margin-right: 24px;
+}
+.ivTop button,
+.ivFoot button {
+  min-height: 42px;
+}
+.ivBody {
+  display: contents;
+}
+.ivPhoto {
+  grid-row: 2/4;
+  position: relative;
+  display: grid;
+  place-items: center;
+  background: #242424;
+  container-type: size;
+  overflow: hidden;
+}
+.ivStage {
+  position: relative;
+  width: min(100cqw, 75cqh);
+  aspect-ratio: 3/4;
+  overflow: hidden;
+  touch-action: none;
+  cursor: crosshair;
+  user-select: none;
+}
+.ivStage img {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  transform-origin: var(--ox, 50%) var(--oy, 50%);
+  scale: var(--mag);
+}
+.ivGhost {
+  position: fixed;
+  pointer-events: none;
+  z-index: 10;
+  object-fit: cover;
+}
+.ivLens {
+  display: none;
+  position: absolute;
+  pointer-events: none;
+  background-repeat: no-repeat;
+  border: 1px solid #fff;
+  box-shadow:
+    0 0 0 1px #0006,
+    0 0 0 100vw #08080855;
+}
+.ivLens:before {
+  content: '+';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  color: white;
+  text-shadow: 0 0 3px black;
+}
+.ivLens:after {
+  content: attr(data-xy) ' / 2.5×';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  padding: 4px;
+  background: #111;
+  color: white;
+  font: 10px 'IBM Plex Mono';
+}
+.ivMarks {
+  position: absolute;
+  inset: 4%;
+  pointer-events: none;
+  background:
+    linear-gradient(white, white) left top,
+    linear-gradient(white, white) left top,
+    linear-gradient(white, white) right top,
+    linear-gradient(white, white) right top,
+    linear-gradient(white, white) left bottom,
+    linear-gradient(white, white) left bottom,
+    linear-gradient(white, white) right bottom,
+    linear-gradient(white, white) right bottom;
+  background-size:
+    16px 1px,
+    1px 16px;
+  background-repeat: no-repeat;
+}
+.archive .ivZoom {
+  position: absolute;
+  left: 18px;
+  bottom: 16px;
+  background: #101010;
+  color: white;
+  font: 12px 'IBM Plex Mono';
+  padding: 10px 14px;
+}
+.ivInfo {
+  overflow: auto;
+  padding: clamp(18px, 3vw, 48px) 8% 20px;
+  scrollbar-width: thin;
+}
+.ivInfo h2 {
+  position: relative;
+  width: fit-content;
+  font: 400 clamp(50px, 6.3vw, 96px)/0.95 'Bebas Neue';
+  margin: 20px 0 24px;
+}
+.ivInfo h2:after {
+  content: '';
+  position: absolute;
+  bottom: -5px;
+  height: 5px;
+  background: #bf1826;
+  left: 0;
+  width: 100%;
+  clip-path: polygon(0 50%, 100% 0, 88% 60%, 3% 100%);
+}
+.ivInfo strong {
+  font: 500 13px 'IBM Plex Mono';
+  text-transform: uppercase;
+  color: #af1625;
+}
+.ivInfo dl {
+  padding: 12px 0;
+  border-block: 1px solid #c9c6bf;
+  font: 500 12px 'IBM Plex Mono';
+  text-transform: uppercase;
+}
+.ivInfo dl div {
+  padding: 5px 0;
+}
+.ivInfo dt {
+  color: #62605e;
+}
+.ivInfo p {
+  font-size: 15px;
+  line-height: 1.45;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+.ivInfo details {
+  border-top: 1px solid #d2d0ca;
+  margin: 0;
+  padding: 13px 0;
+}
+.ivInfo summary,
+.ivInfo > a {
+  font-size: 12px;
+  display: flex;
+  justify-content: space-between;
+}
+.ivInfo summary:after {
+  content: '+';
+}
+.ivInfo details[open] summary:after {
+  content: '−';
+}
+.ivInfo > a {
+  border-top: 1px solid #d2d0ca;
+  padding-top: 14px;
+}
+.ivActions {
+  position: relative;
+  gap: 10px;
+  padding: 16px 8%;
+  background: var(--paper);
+}
+.ivActions > *:not(output, .savedToast) {
+  justify-content: center;
+  height: 52px;
+  border: 1px solid black;
+  font-size: 13px;
+}
+.archive .ivBid {
+  flex: 1;
+  background: linear-gradient(to right, #b51d24 50%, #0a0a0a 50%) right/201%
+    100%;
+  color: white;
+  transition:
+    background-position 0.36s,
+    translate 0.18s;
+}
+.ivBid:hover {
+  background-position: left;
+  opacity: 1;
+}
+.ivBid:hover svg {
+  transform: translate(2px, -2px);
+}
+.ivActions button {
+  padding: 0 14px;
+}
+.ivActions button[aria-pressed='true'] {
+  color: #bc1625;
+}
+.ivActions output:not(:empty) {
+  position: absolute;
+  right: 8%;
+  top: -20px;
+  background: #151515;
+  color: white;
+  font: 11px 'IBM Plex Mono';
+  padding: 8px 12px;
+  animation: ivNotice 1.5s forwards;
+  pointer-events: none;
+}
+.ivFoot {
+  border-top: 1px solid #ccc;
+}
+.ivFoot b {
+  height: 22px;
+  width: 102px;
+  background: repeating-linear-gradient(
+    90deg,
+    #111 0 1px,
+    transparent 1px 3px,
+    #111 3px 7px,
+    transparent 7px 8px,
+    #111 8px 10px,
+    transparent 10px 14px
+  );
+}
+.ivFoot button:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+@keyframes ivNotice {
+  80% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@media (max-width: 800px), (max-height: 540px) {
+  .ivPanel {
+    width: 100%;
+    height: 100dvh;
+    grid-template-columns: 100%;
+    grid-template-rows: 48px minmax(0, 1fr) auto 44px;
+  }
+  .ivBody {
+    display: block;
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+  .ivPhoto {
+    height: min(50dvh, 124vw);
+    min-height: 220px;
+  }
+  .ivInfo {
+    padding: 20px 5%;
+    overflow: visible;
+  }
+  .ivInfo h2 {
+    margin: 12px 0 16px;
+    font-size: 52px;
+  }
+  .ivTop,
+  .ivFoot {
+    padding: 0 5%;
+  }
+  .ivTop small,
+  .ivFoot button {
+    font-size: 11px;
+  }
+  .ivTop small + small {
+    margin-right: 14px;
+  }
+  .ivActions {
+    padding: 9px 5%;
+    border-top: 1px solid #ccc;
+  }
+  .ivActions button span {
+    display: none;
+  }
+  .ivActions > *:not(output, .savedToast) {
+    height: 46px;
+  }
+  .ivFoot b {
+    width: 62px;
+    height: 15px;
+  }
+  .ivZoom {
+    bottom: 8px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .iv[open]::backdrop {
+    animation: handleIn 0.32s;
+  }
+  .ivPanel {
+    animation: handleIn 0.36s;
+  }
+  .ivInfo h2 {
+    animation: ivInk 0.43s both;
+  }
+  .ivInfo dl div {
+    animation: studioTyping 0.36s steps(22) both;
+    animation-delay: calc(0.15s + var(--row)*75ms);
+  }
+  .ivActions {
+    animation: ivRise 0.38s 0.38s both;
+  }
+  .ivActions button[aria-pressed='true'] svg {
+    animation: inkBeat 0.35s;
+  }
+  .ivStage .ivNew {
+    animation: ivFilm 0.48s cubic-bezier(0.22, 0.7, 0.22, 1);
+  }
+  .ivStage .ivOld {
+    animation: ivFilm 0.48s cubic-bezier(0.78, 0, 0.78, 0.3) reverse both;
+    --out: -1;
+  }
+  .ivClosing .ivPanel,
+  .ivClosing::backdrop {
+    animation: handleIn 0.37s reverse forwards;
+  }
+  @keyframes ivInk {
+    from {
+      clip-path: inset(100% 0 -10px);
+      filter: contrast(3) blur(3px);
+    }
+    to {
+      clip-path: inset(0 0 -10px);
+    }
+  }
+  @keyframes ivRise {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+  }
+  @keyframes ivFilm {
+    from {
+      transform: translateX(calc(101% * var(--dir) * var(--out, 1)));
+      filter: grayscale(1) contrast(2);
+    }
+    to {
+      transform: none;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ivOld {
+    display: none;
+  }
+}
+.ivMagnified .ivInfo,
+.ivMagnified .ivActions {
+  display: none;
+}
+.ivMagnified .ivBody {
+  display: contents;
+}
+.ivMagnified .ivPhoto {
+  grid-column: 1/-1;
+  grid-row: 2/4;
+  height: 100%;
+  min-height: 0;
+}
+.ivMagnified .ivStage {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  cursor: zoom-out;
+}
+.ivMagnified .ivStage img {
+  object-fit: contain;
+}
+.ivMagnified .ivMarks {
+  display: none;
+}

@@ -1,0 +1,215 @@
+.highlights .heading,
+.vibes h2 {
+  margin-bottom: clamp(18px, 2vw, 36px);
+}
+.highlights .heading a {
+  border-bottom: 1px solid;
+  padding-bottom: 4px;
+}
+.highlights em {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: #111;
+  color: white;
+  padding: 5px 9px;
+  font: 500 11px 'IBM Plex Mono';
+}
+.highlights .card {
+  overflow: clip;
+}
+.highlights .card img {
+  transition:
+    scale 0.45s,
+    filter 0.45s;
+  clip-path: inset(0);
+}
+.highlights .card:hover img {
+  scale: 1.045;
+  clip-path: inset(2.16%);
+}
+.vibes {
+  margin-top: 5vw;
+  border-top: 1px solid #bbb;
+  padding-top: 4vw;
+}
+.vibeGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+.vibeCard {
+  position: relative;
+  isolation: isolate;
+  aspect-ratio: 2;
+  overflow: hidden;
+  background: #111;
+  padding: 2.4vw;
+  justify-content: space-between;
+  align-items: end;
+  color: white;
+}
+.vibeCard img,
+.vibeCard:after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+  filter: grayscale(0.78) contrast(1.2);
+  transition:
+    transform 0.5s,
+    filter 0.5s;
+}
+.vibeCard:after {
+  content: '';
+  background: linear-gradient(0deg, #000c, transparent 78%);
+  z-index: -1;
+}
+.vibeCard strong {
+  font: 400 5vw/1 Anton;
+  letter-spacing: -0.025em;
+}
+.vibeCard svg {
+  width: 4vw;
+  height: 4vw;
+}
+.vibeCard:hover {
+  opacity: 1;
+}
+.vibeCard:hover img {
+  transform: scale(1.09);
+  filter: none;
+}
+.vibeCard:hover svg {
+  background: #b51d24;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .vibeCard:hover strong {
+    animation: vibeNoise 0.3s steps(2);
+  }
+  @keyframes vibeNoise {
+    30% {
+      transform: translateX(4px) skew(-7deg);
+      text-shadow: -5px 1px #e21a28;
+    }
+    65% {
+      transform: translateX(-3px);
+      text-shadow: 4px -2px #b51d24;
+    }
+  }
+}
+@media (max-width: 700px) {
+  .highlights .heading a {
+    font-size: 11px;
+    gap: 4px;
+  }
+  .highlights h2 {
+    font-size: clamp(32px, 10vw, 50px);
+  }
+  .highlights em {
+    top: 8px;
+    left: 7px;
+    font-size: 9px;
+    padding: 4px;
+  }
+  .vibes {
+    margin-top: 36px;
+    padding-top: 30px;
+  }
+  .vibeGrid {
+    gap: 8px;
+  }
+  .vibeCard {
+    aspect-ratio: 0.85;
+    padding: 12px;
+  }
+  .vibeCard strong {
+    font-size: 6.1vw;
+  }
+  .vibeCard svg {
+    width: 20px;
+    height: 20px;
+  }
+}
+.inkTitle {
+  white-space: nowrap;
+}
+.inkTitle span {
+  display: inline-block;
+}
+.inkTitle svg {
+  position: absolute;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .inkTitle.pending {
+    opacity: 0;
+  }
+  .inkTitle.writing span {
+    mask: var(--ink);
+  }
+  .inkTitle.writing path {
+    stroke-dasharray: 1 1.2;
+    animation: writeLetter 0.21s ease-in-out var(--delay) both;
+  }
+}
+.viewAll .navInk {
+  width: 19px;
+  height: 19px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .inkTitle.pending + .viewAll {
+    opacity: 0;
+  }
+  .inkTitle.writing + .viewAll {
+    animation: underlineIn 0.99s ease-out both;
+  }
+  .inkTitle.writing + .viewAll .navText > span {
+    animation: navLetter var(--at) steps(1,end) both;
+  }
+  .inkTitle.writing + .viewAll path {
+    stroke-dasharray: 1 1.1;
+    animation: traceControl 0.58s ease-out both;
+  }
+  .inkTitle.writing + .viewAll path:last-child {
+    animation-duration: 0.47s;
+    animation-delay: 0.52s;
+  }
+}
+@keyframes underlineIn {
+  from {
+    border-color: transparent;
+  }
+  to {
+    border-color: currentColor;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .waitProducts article {
+    visibility: hidden;
+  }
+  .revealProducts article {
+    animation:
+      brushReveal 0.64s ease-out both,
+      productReady 0.64s step-start both;
+  }
+  .revealProducts article:nth-child(2) {
+    animation-delay: 0.64s;
+  }
+  .revealProducts article:nth-child(3) {
+    animation-delay: 1.28s;
+  }
+  .revealProducts article:nth-child(4) {
+    animation-delay: 1.92s;
+  }
+  @keyframes productReady {
+    from {
+      visibility: hidden;
+    }
+    to {
+      visibility: visible;
+    }
+  }
+}

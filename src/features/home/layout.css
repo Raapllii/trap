@@ -1,0 +1,227 @@
+main.highlights {
+  padding-top: 0;
+}
+.featuredScreen {
+  height: 100vh;
+  height: 100dvh;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  padding-block: 5dvh;
+}
+.featuredScreen .grid {
+  grid-template-rows: minmax(0, 1fr);
+  align-content: center;
+  max-height: calc(36vw + 62px);
+}
+.featuredScreen article {
+  min-width: 0;
+  min-height: 0;
+}
+.featuredScreen .card {
+  height: 100%;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto auto;
+  gap: 0;
+  align-items: stretch;
+}
+.featuredScreen .card img {
+  height: 100%;
+  object-fit: cover;
+}
+.highlights .vibes {
+  margin-top: 0;
+}
+@media (max-width: 800px) and (orientation: portrait) {
+  .featuredScreen {
+    padding-block: 4dvh;
+  }
+  .featuredScreen .grid {
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+    max-height: calc(143vw + 124px);
+    row-gap: 2.5dvh;
+  }
+  .featuredScreen .card strong {
+    margin: 1.2dvh 0 0.4dvh;
+  }
+}
+@media (max-height: 550px) and (orientation: landscape) {
+  .featuredScreen {
+    padding-block: 4dvh;
+  }
+  .featuredScreen .grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .featuredScreen .heading {
+    margin-bottom: 3dvh;
+  }
+  .featuredScreen h2 {
+    font-size: 9dvh;
+  }
+  .featuredScreen .card strong {
+    font-size: 13px;
+    margin: 6px 0 2px;
+  }
+  .featuredScreen .card small {
+    font-size: 9px;
+  }
+}
+@media (max-width: 800px) and (orientation: landscape) and (min-height: 551px) {
+  .featuredScreen .grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+main.highlights {
+  padding-bottom: 0;
+}
+.highlights .vibes {
+  height: 100vh;
+  height: 100dvh;
+  padding-block: 5dvh;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+}
+.vibeGrid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+}
+.vibeCard {
+  aspect-ratio: auto;
+  min-width: 0;
+  min-height: 0;
+}
+.vibeCard svg {
+  flex-shrink: 0;
+}
+@media (max-width: 800px), (max-height: 550px) {
+  .highlights .vibes {
+    padding-block: 4dvh;
+  }
+  .vibes h2 {
+    font-size: min(10vw, 9dvh);
+    margin-bottom: 3dvh;
+  }
+  .vibeCard {
+    padding: 2.5vw;
+    gap: 4px;
+  }
+  .vibeCard strong {
+    font-size: min(6vw, 10dvh);
+  }
+}
+.vibeCard canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  z-index: -1;
+  pointer-events: none;
+  image-rendering: pixelated;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .standby:not(:focus-visible) > * {
+    visibility: hidden;
+  }
+  .vibeCard.standby {
+    background: #101010;
+  }
+  .signal:not(.tuned) img {
+    animation: copyScan 0.82s both;
+  }
+  .signal:not(.tuned):before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: repeating-linear-gradient(#0004 0 1px, transparent 1px 4px);
+    border-bottom: 2px solid #eee;
+    animation: scanLine 0.82s both;
+  }
+  .signal:not(.tuned) strong {
+    animation: signalText 0.82s both;
+  }
+  .signal:not(.tuned) svg {
+    animation: signalArrow 0.3s 0.52s both;
+  }
+  .vibeCard.tuned:hover strong {
+    text-shadow:
+      -2px 0 #df1027,
+      2px 0 #eee6;
+  }
+  .vibeCard.tuned:hover img {
+    animation: tracking 0.28s steps(2);
+  }
+  .vibeCard:active {
+    filter: contrast(1.45);
+  }
+  @keyframes copyScan {
+    0%,
+    12% {
+      clip-path: inset(0 0 100%);
+      filter: grayscale(1) contrast(3);
+    }
+    24% {
+      transform: translateX(-5%) skewX(5deg);
+    }
+    34% {
+      transform: translateX(4%) skewX(-3deg);
+    }
+    46% {
+      transform: translateX(-1%);
+    }
+    75% {
+      clip-path: inset(0);
+      filter: grayscale(1) contrast(2.3);
+      transform: none;
+    }
+    100% {
+      clip-path: inset(0);
+      filter: grayscale(0.78) contrast(1.2);
+    }
+  }
+  @keyframes scanLine {
+    0%,
+    12% {
+      transform: translateY(-100%);
+    }
+    75% {
+      transform: translateY(0);
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+    }
+  }
+  @keyframes signalText {
+    0%,
+    28% {
+      opacity: 0;
+    }
+    38%,
+    100% {
+      opacity: 1;
+    }
+  }
+  @keyframes signalArrow {
+    from {
+      opacity: 0;
+      transform: translate(-12px, 12px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes tracking {
+    0%,
+    60% {
+      transform: scale(1.09) translateX(-3%);
+    }
+    30% {
+      transform: scale(1.09) translateX(4%);
+    }
+    100% {
+      transform: scale(1.09);
+    }
+  }
+}

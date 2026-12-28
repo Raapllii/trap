@@ -1,0 +1,334 @@
+.studio {
+  height: 100vh;
+  height: 100dvh;
+  min-height: 480px;
+  background: #101010;
+  color: #f6f4ed;
+  display: grid;
+  grid-template-columns: 1fr 1.08fr;
+  grid-template-rows: 1.25fr 1fr auto;
+  gap: 4dvh 5vw;
+  padding: 6dvh 5vw 3dvh;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.studio:before {
+  content: '';
+  position: absolute;
+  inset: -10%;
+  z-index: -1;
+  opacity: 0.14;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='166' height='166'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='white' filter='url(%23n)' d='M0 0H166V166H0z'/%3E%3C/svg%3E");
+}
+.studioHead {
+  align-self: end;
+}
+.studio h2 {
+  font: 400 min(9vw, 16dvh)/1.02 Anton;
+  letter-spacing: -0.035em;
+  margin: 4dvh 0 0;
+}
+.studio h2 svg {
+  position: absolute;
+  width: 104%;
+  height: 29%;
+  bottom: -4%;
+  left: -2%;
+  stroke: #ef2429;
+  stroke-width: 4;
+  fill: none;
+}
+.proof {
+  grid-column: 2;
+  grid-row: 1/3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 14px;
+  min-height: 0;
+}
+.press {
+  position: relative;
+  height: min(72dvh, 51vw);
+  max-width: 100%;
+  aspect-ratio: 0.87;
+  overflow: hidden;
+  isolation: isolate;
+}
+.press img,
+.press input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  margin: 0;
+}
+.printed {
+  clip-path: inset(0 0 0 var(--split));
+}
+.press input {
+  opacity: 0;
+  cursor: ew-resize;
+  touch-action: pan-y;
+  padding: 0;
+  appearance: none;
+}
+.press input::-webkit-slider-thumb {
+  appearance: none;
+  width: 1px;
+  height: 100%;
+}
+.press:focus-within {
+  outline: 2px solid white;
+  outline-offset: 4px;
+}
+.proofLabels {
+  position: absolute;
+  inset: 15px 15px auto;
+  display: flex;
+  justify-content: space-between;
+}
+.proofLabels b {
+  font: 500 11px 'IBM Plex Mono';
+  text-transform: uppercase;
+  background: #111;
+  padding: 5px 9px;
+}
+.divider {
+  position: absolute;
+  inset: 0 auto 0 clamp(1px,var(--split),calc(100% - 1px));
+  width: 2px;
+  background: white;
+  transform: translateX(-50%);
+}
+.divider span {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: #c51a24;
+  color: white;
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  font: 26px Arial;
+}
+.studioInfo strong {
+  font-size: clamp(17px, 2vw, 34px);
+  text-transform: uppercase;
+}
+.studioInfo p {
+  color: #ccc;
+  max-width: 375px;
+  line-height: 1.45;
+  margin: 1.4dvh 0;
+}
+.studio .cta {
+  background: #bd1923;
+  color: white;
+  margin-top: 3dvh;
+  transition: translate 0.18s;
+}
+.studio .cta:hover {
+  background: #e51a27;
+}
+.process {
+  grid-column: 1/-1;
+  border-top: 1px solid #555;
+  display: flex;
+  align-items: center;
+  gap: 5vw;
+  padding-top: 2dvh;
+}
+.process b {
+  margin-left: auto;
+  width: 110px;
+  height: 26px;
+  background: repeating-linear-gradient(
+    90deg,
+    #ddd 0 2px,
+    transparent 2px 5px,
+    #ddd 5px 6px,
+    transparent 6px 8px,
+    #ddd 8px 12px,
+    transparent 12px 14px
+  );
+}
+@media (max-aspect-ratio: 1/1) {
+  .studio {
+    grid-template-columns: 100%;
+    grid-template-rows: auto minmax(0, 1fr) auto auto;
+    gap: 2dvh;
+    padding: 3dvh 5vw 2dvh;
+  }
+  .studio h2 {
+    font-size: min(15vw, 8.4dvh);
+    margin-top: 1.5dvh;
+    line-height: 1.03;
+  }
+  .studio small {
+    font-size: 10px;
+  }
+  .proof {
+    grid-column: 1;
+    grid-row: 2;
+    gap: 7px;
+  }
+  .press {
+    height: 100%;
+    min-height: 0;
+    aspect-ratio: 1.06;
+  }
+  .studioInfo p {
+    font-size: 13px;
+    margin: 6px 0;
+  }
+  .studio .cta {
+    margin-top: 1.4dvh;
+    width: 100%;
+    justify-content: space-between;
+    padding: 13px 16px;
+  }
+  .process {
+    justify-content: space-between;
+    gap: 0;
+    padding-top: 1.5dvh;
+  }
+  .process b {
+    display: none;
+  }
+}
+@media (max-height: 620px) {
+  .studio {
+    min-height: 340px;
+    gap: 2dvh 3vw;
+    padding-block: 3dvh 2dvh;
+  }
+  .studio h2 {
+    margin-top: 1dvh;
+  }
+  .studio small {
+    font-size: 9px;
+  }
+  .studioInfo p {
+    font-size: 12px;
+    margin: 4px 0;
+  }
+  .studio .cta {
+    margin-top: 1dvh;
+    padding: 9px 14px;
+  }
+  .process b {
+    height: 15px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .studio:before {
+    animation: dust 0.55s steps(3) infinite;
+  }
+  .studio.idle .printed,
+  .studio:not(.ready) .divider {
+    opacity: 0;
+  }
+  .studio.printing .printed {
+    animation: inkPass 2.2s both;
+  }
+  .studio.printing .blade {
+    position: absolute;
+    left: 12%;
+    width: 76%;
+    height: 6px;
+    background: #e42128;
+    box-shadow:
+      0 -8px 0 #222,
+      0 -10px 0 #ccc;
+    animation: squeegee 2.2s both;
+  }
+  .studio.ready .divider {
+    animation: handleIn 0.32s ease-out;
+  }
+  .studio.idle h2,
+  .studio.idle .studioInfo {
+    opacity: 0;
+  }
+  .studio.printing h2 {
+    animation: studioHeadline 0.6s both;
+  }
+  .studio.printing h2 path {
+    stroke-dasharray: 1 1.1;
+    animation: traceControl 0.55s 0.45s both;
+  }
+  .studio.printing .studioInfo {
+    animation: studioHeadline 0.5s 0.5s both;
+  }
+  .studio.printing strong {
+    display: block;
+    animation: studioTyping 0.7s steps(28) 0.6s both;
+  }
+  .studio.printing .cta path {
+    stroke-dasharray: 1 1.1;
+    animation: traceControl 0.6s 0.95s both;
+  }
+}
+@keyframes dust {
+  to {
+    transform: translate(5%, -6%);
+  }
+}
+@keyframes studioHeadline {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+    clip-path: inset(0 0 100%);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes inkPass {
+  0%,
+  10% {
+    clip-path: inset(0 0 90% 0);
+  }
+  60%,
+  76% {
+    clip-path: inset(0);
+  }
+  100% {
+    clip-path: inset(0 0 0 50%);
+  }
+}
+@keyframes squeegee {
+  0% {
+    opacity: 0;
+    top: 10%;
+  }
+  10% {
+    opacity: 1;
+    top: 10%;
+  }
+  60%,
+  100% {
+    top: 100%;
+    opacity: 1;
+  }
+}
+@keyframes handleIn {
+  from {
+    opacity: 0;
+  }
+}
+@media (orientation: landscape) and (max-height: 650px) {
+  .studio h2 {
+    font-size: min(8.4vw, 14dvh);
+  }
+  .studioHead {
+    padding-bottom: 3dvh;
+  }
+}

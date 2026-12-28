@@ -1,0 +1,46 @@
+.firstScreen {
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr);
+  height: 100vh;
+  height: 100dvh;
+  min-height: 440px;
+}
+.firstScreen #drop {
+  height: auto;
+}
+@media (min-width: 801px) {
+  .firstScreen h1 {
+    font-size: min(12vw, 23dvh);
+    margin-block: min(2vw, 3dvh);
+  }
+}
+@media (max-width: 800px) {
+  .firstScreen h1 {
+    font-size: min(22vw, 21dvh);
+  }
+}
+@media (max-height: 540px) {
+  .firstScreen {
+    min-height: 350px;
+  }
+  .firstScreen .copy {
+    align-self: center;
+    margin-bottom: 0;
+  }
+  .firstScreen h1 {
+    font-size: min(19vw, 18dvh);
+    margin: 10px 0;
+  }
+  .firstScreen .copy p {
+    font-size: 14px;
+    margin: 8px 0;
+  }
+  .firstScreen .cta {
+    margin-top: 10px;
+    padding: 8px 14px;
+  }
+  .firstScreen .controls {
+    bottom: 14px;
+  }
+}

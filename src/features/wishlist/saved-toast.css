@@ -1,0 +1,57 @@
+.savedToast {
+  position: fixed;
+  bottom: max(24px,env(safe-area-inset-bottom));
+  right: 4vw;
+  z-index: 14;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  max-width: 92vw;
+  padding: 8px 16px;
+  background: #171717;
+  color: #fff;
+  border: 1px solid #666;
+  font: 500 12px 'IBM Plex Mono';
+  text-transform: uppercase;
+  box-shadow: 0 4px 20px #0002;
+}
+.savedToast button,
+.archive .savedToast button {
+  color: white;
+  text-decoration: underline;
+  min-height: 40px;
+}
+.iv .savedToast {
+  position: absolute;
+  right: 4%;
+  bottom: calc(100% + 4px);
+  max-width: 92%;
+  width: max-content;
+}
+body:has(dialog[open], .overlay) #root > .savedToast {
+  display: none;
+}
+@media (max-width: 800px) {
+  .savedToast {
+    font-size: 11px;
+    gap: 10px;
+    padding: 6px 12px;
+    bottom: max(15px,env(safe-area-inset-bottom));
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .savedToast {
+    animation: libEnter 0.23s;
+  }
+}
+.savedToast > .toastProgress,
+.libToast > .toastProgress {
+  position: absolute;
+  inset: auto 0 0;
+  height: 3px;
+  display: block;
+  background: #ef2636;
+  transform-origin: left center;
+  pointer-events: none;
+}
