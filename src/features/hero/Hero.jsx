@@ -1,6 +1,12 @@
 import React from 'react'
 import { ArrowRight } from 'lucide-react'
 import { slides } from '../../data/catalog.js'
+// Resolve against the page before the external CSS in /assets/ consumes --photo.
+function heroPhoto(index) {
+  const url = new URL(slides[index].file, document.baseURI)
+  return { '--photo': 'url("' + url.href + '")' }
+}
+
 function DropWord() {
   return (
     <b className="dropWord">
@@ -109,14 +115,14 @@ export function Hero({ slide, intro, setIntro, rolling, previous, phase, manualS
           <div
             key={previous}
             className="photo"
-            style={{ '--photo': 'url(' + slides[previous].file + ')' }}
+            style={heroPhoto(previous)}
           />
         )}
         <div
           key={slide}
           onAnimationEnd={() => setIntro(null)}
           className={'photo' + (previous !== null || intro === 'drawing' ? ' paint' : '')}
-          style={{ '--photo': 'url(' + slides[slide].file + ')' }}
+          style={heroPhoto(slide)}
         />
         <div className={'copy' + phase}>
           <small>
