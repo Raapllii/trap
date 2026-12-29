@@ -18,6 +18,12 @@ import './features/custom/studio.css'
 import './layout/footer.css'
 import './features/wishlist/flight.css'
 import './pages/shop.css'
+import './styles/mediaGuard.css'
+import { installMediaGuard } from './services/mediaGuard.js'
+
+const removeMediaGuard = installMediaGuard()
+if (import.meta.hot) import.meta.hot.dispose(removeMediaGuard)
+
 createRoot(document.getElementById('root')).render(
   <WishlistProvider>
     <App />

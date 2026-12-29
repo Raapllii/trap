@@ -1,0 +1,8 @@
+/* Suppress native touch callouts, including overlays above the image. */
+:is(img, picture, video, canvas, svg, [role="img"], #drop, .logo, .tube, .press,
+    .vibeCard, .ivStage, .aFrame, .featuredScreen .card, .libGrid .card) {
+  -webkit-touch-callout: none;
+  -webkit-user-drag: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
